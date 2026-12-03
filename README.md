@@ -1,6 +1,8 @@
 # The power of PPT in Bose-symmetric extensions
 
-Lean 4 proofs of convergence rates for Bose-symmetric extensions with positive partial transpose (PPT). The formalization studies how far an extendible quantum state can be, in trace norm, from the set of separable states.
+Julius A. Zeiss · [Read the paper (PDF)](the-power-of-ppt-in-bose-symmetric-extensions.pdf)
+
+The paper studies how far a quantum state with a Bose-symmetric extension can be, in trace norm, from the set of separable states. The accompanying Lean 4 code formalizes convergence bounds with and without positive partial transpose (PPT) constraints.
 
 For fixed bipartite dimensions admitting PPT entanglement, the worst-case distance is of order $1/(a^2 b^2)$, where $a$ and $b$ are the two copy counts. One balanced partial transpose suffices for the upper bound. The matching lower bound holds even when the extension must be PPT across every cut. For multipartite full separability, the upper bound depends on the two smallest copy counts.
 
