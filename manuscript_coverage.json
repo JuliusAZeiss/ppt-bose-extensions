@@ -1,0 +1,740 @@
+{
+  "manuscript_title": "The power of PPT in Bose-symmetric extensions",
+  "status_legend": {
+    "proved": "complete Lean proof, no hypothesis beyond those of the statement",
+    "proved under hypothesis": "complete Lean proof from the listed literature results, which are explicit hypotheses",
+    "derived": "complete Lean proof from statements that are themselves pending",
+    "pending": "formal statement ending in sorry",
+    "definition": "definition used to state the result"
+  },
+  "literature_hypotheses": [
+    "PPTBose.NOP_Corollary5",
+    "PPTBose.NOP_Theorem3",
+    "PPTBose.BC_Corollary1",
+    "PPTBose.BC_Corollary2",
+    "PPTBose.CKMR_TheoremII7'",
+    "PPTBose.PPTEntanglementExists",
+    "PPTBose.Fawzi_ChoiNotSOS",
+    "PPTBose.Fawzi_HaKyeNotSOS",
+    "PPTBose.ZhaoGan_Lemma10_6"
+  ],
+  "statements": [
+    {
+      "label": "thm:main",
+      "environment": "theorem",
+      "number": "Theorem 1",
+      "components": [
+        {
+          "component": "(i) Delta^bal_{a,b} <= C/(a^2 b^2)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.thm_main_upper"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Theorem3",
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "(i) Delta^all_{a,b} <= Delta^bal_{a,b}",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.Dall_subset_Dbal"
+          ]
+        },
+        {
+          "component": "(i) the bound for Delta^all",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.thm_main_upper_all"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Theorem3",
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "(ii) assertion for a given constant c",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.MainLower"
+          ]
+        },
+        {
+          "component": "(ii) Delta^all_{a,b} >= c/(a^2 b^2)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.thm_main_lower"
+          ],
+          "hypotheses": [
+            "PPTBose.Fawzi_ChoiNotSOS",
+            "PPTBose.Fawzi_HaKyeNotSOS"
+          ]
+        },
+        {
+          "component": "(ii) from the two positive-distance claims of Lemma 14",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.main_lower_core",
+            "PPTBose.lower_witness_core"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "cor:one-sided",
+      "environment": "corollary",
+      "number": "Corollary 2",
+      "components": [
+        {
+          "component": "Theta(n^-2) for (1,n) and (n,1), bal and all",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.cor_one_sided_of_nop"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Theorem3",
+            "PPTBose.Fawzi_ChoiNotSOS",
+            "PPTBose.Fawzi_HaKyeNotSOS"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prop:bose-only",
+      "environment": "proposition",
+      "number": "Proposition 3",
+      "components": [
+        {
+          "component": "Dicke state and witness",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.dickeOp",
+            "PPTBose.dickeW",
+            "PPTBose.WitnessGE"
+          ]
+        },
+        {
+          "component": "lower bound 1/(2b-1)",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.prop_bose_only_lower",
+            "PPTBose.prop_bose_only_lower_witness",
+            "PPTBose.dicke_witness",
+            "PPTBose.card_wt_add_eq",
+            "PPTBose.WitnessGE.emb",
+            "PPTBose.marginal_extZ"
+          ]
+        },
+        {
+          "component": "upper bound 2(d_B-1)/(b+d_B-1)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_bose_only_upper",
+            "PPTBose.Dsym_subset_of_le"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Corollary5"
+          ]
+        },
+        {
+          "component": "Theta(1/max(a,b))",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_bose_only_theta",
+            "PPTBose.DeltaLE.exch",
+            "PPTBose.DeltaGE.exch"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Corollary5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prop:reduction",
+      "environment": "proposition",
+      "number": "Proposition 4",
+      "components": [
+        {
+          "component": "number of retained copies a', b'",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.reducedCount"
+          ]
+        },
+        {
+          "component": "general statement for a cut with s_A, s_B transposed copies",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.prop_reduction"
+          ]
+        },
+        {
+          "component": "D^bal_{a,b} subset D^all_{a',b'} for max(a,b) >= 2",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.Dbal_subset_Dall_half"
+          ]
+        },
+        {
+          "component": "steps of the proof",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.IsBoseExtension.ptrace",
+            "PPTBose.pT_ptrace_posSemidef",
+            "PPTBose.reducedCount_fit",
+            "PPTBose.ptrace_pT",
+            "PPTBose.ptrace_eq_of_isPermInvariant",
+            "PPTBose.ptrace_posSemidef",
+            "PPTBose.exists_embedding_mem_iff"
+          ]
+        },
+        {
+          "component": "m parties: D^bal_k subset D^all_{k'} with k'_i = max(1, floor(k_i/2)) when at most one k_i = 1",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.MDbal_subset_MDall_half"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prop:bipartition",
+      "environment": "proposition",
+      "number": "Proposition 5",
+      "components": [
+        {
+          "component": "constants c_0 and c_bip",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.c₀",
+            "PPTBose.cBip"
+          ]
+        },
+        {
+          "component": "c_bip > 0.0055",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.cBip_gt"
+          ]
+        },
+        {
+          "component": "Choi-Lam witness, the operator tau~(theta), the embedding",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.choiLam",
+            "PPTBose.choiLamF",
+            "PPTBose.tauT",
+            "PPTBose.jt",
+            "PPTBose.bipOp"
+          ]
+        },
+        {
+          "component": "Choi-Lam witness: block-positivity, -2 <= W <= 2, entries in the Fourier basis",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.choiLam_blockPositive",
+            "PPTBose.choi_ineq",
+            "PPTBose.choiLamF_blockPositive",
+            "PPTBose.choiLamF_apply",
+            "PPTBose.one_sub_half_choiLamF_posSemidef",
+            "PPTBose.one_add_half_choiLamF_posSemidef"
+          ]
+        },
+        {
+          "component": "tau~(theta) and its partial transpose are positive; the extension, its partial transpose and its marginal",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.tauT_posSemidef",
+            "PPTBose.transposeB_tauT_posSemidef",
+            "PPTBose.bipOp_isBose",
+            "PPTBose.pT_bipOp",
+            "PPTBose.kernel_jt",
+            "PPTBose.marginal_bipOp"
+          ]
+        },
+        {
+          "component": "lower bound c_bip/(a+b)",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.prop_bipartition",
+            "PPTBose.prop_bipartition_witness",
+            "PPTBose.bipartition_witness",
+            "PPTBose.bip_estimate"
+          ]
+        },
+        {
+          "component": "equivalence of the conditions for T_{B^b} and T_{A^a}",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.pT_univ_empty_posSemidef_iff"
+          ]
+        },
+        {
+          "component": "Theta(1/max(a,b))",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_bipartition_theta"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Corollary5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prop:perm-one-sided",
+      "environment": "proposition",
+      "number": "Proposition 6",
+      "components": [
+        {
+          "component": "upper bound O_{d_B}(1/n)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_perm_one_sided_upper"
+          ],
+          "hypotheses": [
+            "PPTBose.CKMR_TheoremII7'"
+          ]
+        },
+        {
+          "component": "flagged states: lower bound from a witness",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.perm_lower_of_witness",
+            "PPTBose.le_traceNorm_sub_of_witness",
+            "PPTBose.re_trace_mul_le_traceNorm",
+            "PPTBose.traceNorm_eq_sum_abs_eigenvalues",
+            "PPTBose.marginal_apply_eq_sum_update"
+          ]
+        },
+        {
+          "component": "existence of an entanglement witness",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.exists_witness_of_not_mem_Sep",
+            "PPTBose.isCompact_Sep",
+            "PPTBose.isCompact_convexHull_of_isCompact"
+          ]
+        },
+        {
+          "component": "lower bound c/n when A (x) C^{d_B-1} admits PPT entanglement",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.prop_perm_one_sided_lower"
+          ]
+        },
+        {
+          "component": "Theta(1/n) under the dimension condition",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_perm_one_sided"
+          ],
+          "hypotheses": [
+            "PPTBose.CKMR_TheoremII7'",
+            "PPTBose.PPTEntanglementExists"
+          ]
+        },
+        {
+          "component": "the same for (n,1)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_perm_one_sided_symm",
+            "PPTBose.exch_mem_Dperm",
+            "PPTBose.DeltaLE.exch",
+            "PPTBose.DeltaGE.exch",
+            "PPTBose.traceNorm_reindex"
+          ],
+          "hypotheses": [
+            "PPTBose.CKMR_TheoremII7'",
+            "PPTBose.PPTEntanglementExists"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "conj:perm-two-sided",
+      "environment": "conjecture",
+      "number": "Conjecture 7",
+      "components": [
+        {
+          "component": "the conjecture as a proposition",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.conj_perm_two_sided"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "thm:multipartite",
+      "environment": "theorem",
+      "number": "Theorem 8",
+      "components": [
+        {
+          "component": "(i) Delta^sym_k <= C_d/k_2",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.thm_multipartite_sym_upper"
+          ],
+          "hypotheses": [
+            "PPTBose.BC_Corollary1"
+          ]
+        },
+        {
+          "component": "(i) Delta^sym_k >= 1/(2 max(k_i,k_j) - 1)",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.thm_multipartite_sym_lower",
+            "PPTBose.mdeltaGE_sym_of_deltaGE"
+          ]
+        },
+        {
+          "component": "(ii) Delta^bal_k <= C'_d/(k_1^2 k_2^2)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.thm_multipartite_ppt_upper"
+          ],
+          "hypotheses": [
+            "PPTBose.BC_Corollary2",
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "(ii) the bound for Delta^all_k",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.thm_multipartite_ppt_upper_all"
+          ],
+          "hypotheses": [
+            "PPTBose.BC_Corollary2",
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "(ii) Delta^all_k >= c/(k_i^2 k_j^2) for every constant c of Theorem 1(ii)",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.thm_multipartite_ppt_lower",
+            "PPTBose.mdeltaGE_all_of_deltaGE"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:moment",
+      "environment": "lemma",
+      "number": "Lemma 9",
+      "components": [
+        {
+          "component": "the functional L_X on monomials (m parties; two parties)",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.IsMomentFunctional",
+            "PPTBose.IsMomentFunctionalTwo",
+            "PPTBose.momentL",
+            "PPTBose.BPoly",
+            "PPTBose.formPolyB",
+            "PPTBose.momentLM"
+          ]
+        },
+        {
+          "component": "two parties: existence of L_X with (i), (ii), (iii)",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.moment_functional_two",
+            "PPTBose.momentL_one",
+            "PPTBose.momentL_formPolyB",
+            "PPTBose.momentL_normSq_mul",
+            "PPTBose.momentL_conj_mul_self_nonneg"
+          ]
+        },
+        {
+          "component": "m parties: existence of L_X with (i), (ii), (iii)",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.lem_moment",
+            "PPTBose.moment_functional_multi"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:kernels",
+      "environment": "lemma",
+      "number": "Lemma 10",
+      "components": [
+        {
+          "component": "kernel integrals on the sphere",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.sphereProb",
+            "PPTBose.kernelMass",
+            "PPTBose.kernelFourthMoment"
+          ]
+        },
+        {
+          "component": "the lemma",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.lem_kernels",
+            "PPTBose.kernels_exist"
+          ]
+        },
+        {
+          "component": "Fejer kernel, zonal moments, rotation invariance, measure of caps",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.fejer_ge",
+            "PPTBose.fejer_le_one",
+            "PPTBose.fejer_mass_ge",
+            "PPTBose.fejer_fourth_le",
+            "PPTBose.exists_zonal",
+            "PPTBose.integral_sphereIso",
+            "PPTBose.sphereUnif_cap_le",
+            "PPTBose.sphereUnif_cap_ge"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:cubic",
+      "environment": "lemma",
+      "number": "Lemma 11",
+      "components": [
+        {
+          "component": "sum-of-squares statement (Zhao-Gan Lemma 10.6)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.lem_cubic"
+          ],
+          "hypotheses": [
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "consequence for linear functionals",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.lem_cubic_functional_truncated",
+            "PPTBose.lem_cubic_functional"
+          ],
+          "hypotheses": [
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "prop:all-cuts-upper",
+      "environment": "proposition",
+      "number": "Proposition 12",
+      "components": [
+        {
+          "component": "two parties: min_sigma ||rho - sigma||_1 <= C/(a^2 b^2) for all a, b >= 1",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_all_cuts_upper_two"
+          ],
+          "hypotheses": [
+            "PPTBose.NOP_Theorem3",
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "two parties, 2 <= a <= b: the main estimate Re Tr(W rho) >= -C/(a^2 b^2)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.all_cuts_upper_two_le",
+            "PPTBose.upper_core",
+            "PPTBose.local_bound",
+            "PPTBose.reduce_avg",
+            "PPTBose.zhaoGan_rvar"
+          ],
+          "hypotheses": [
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "trace-norm duality, Eq. (duality); cubature on the sphere; the cubic part J",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.exists_sep_traceNorm_le",
+            "PPTBose.exists_contraction_trace_eq_traceNorm",
+            "PPTBose.exists_cubature",
+            "PPTBose.avg_kernel_mass",
+            "PPTBose.avg_kernel_fourth",
+            "PPTBose.eq_of_evalB_eq",
+            "PPTBose.JPoly_lower",
+            "PPTBose.totalDegree_JPoly",
+            "PPTBose.shift_embR_JPoly"
+          ]
+        },
+        {
+          "component": "m parties: min_sigma ||rho - sigma||_1 <= C_d/(k_1^2 k_2^2) for 1 <= k_1 <= ... <= k_m",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.prop_all_cuts_upper",
+            "PPTBose.IsMBoseExtension.isState"
+          ],
+          "hypotheses": [
+            "PPTBose.BC_Corollary2",
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "m parties, m <= k_1 <= ... <= k_m: the main estimate Re Tr(W rho) >= -C/(k_1^2 k_2^2)",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.upper_core_multi",
+            "PPTBose.zhaoGan_gen"
+          ],
+          "hypotheses": [
+            "PPTBose.ZhaoGan_Lemma10_6"
+          ]
+        },
+        {
+          "component": "m parties: averaging over the centres, the reduction by Lemma 9(ii), the cubic part J, trace-norm duality",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.reduce_prod",
+            "PPTBose.reduce_prod_fourth",
+            "PPTBose.avg_mass_P",
+            "PPTBose.avg_fourth_P",
+            "PPTBose.JR_lower",
+            "PPTBose.totalDegree_JR",
+            "PPTBose.unshiftM_formPoly",
+            "PPTBose.exists_msep_traceNorm_le",
+            "PPTBose.exists_msep_traceNorm_le_two",
+            "PPTBose.isCompact_MSep"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:duality",
+      "environment": "lemma",
+      "number": "Lemma 13",
+      "components": [
+        {
+          "component": "the lemma",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.lem_duality"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:biaffine-dist",
+      "environment": "lemma",
+      "number": "Lemma 14",
+      "components": [
+        {
+          "component": "witnesses, chart, the set K and the cone",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.choiW",
+            "PPTBose.haKyeW",
+            "PPTBose.haKyeM",
+            "PPTBose.opNormalize",
+            "PPTBose.chartForm",
+            "PPTBose.ballK",
+            "PPTBose.biaffineCone"
+          ]
+        },
+        {
+          "component": "the operator haKyeW has the form u^dagger M(v) u",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.pW_haKyeW"
+          ]
+        },
+        {
+          "component": "both witnesses are Hermitian and block-positive, and -1 <= W/||W|| <= 1",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.choiW_isHermitian",
+            "PPTBose.choiW_blockPositive",
+            "PPTBose.haKyeW_isHermitian",
+            "PPTBose.haKyeW_blockPositive",
+            "PPTBose.opNormalize_contraction"
+          ]
+        },
+        {
+          "component": "the cone is closed",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.lem_biaffine_cone_closed"
+          ]
+        },
+        {
+          "component": "positive distance for the Choi witness",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.lem_biaffine_dist_choi"
+          ],
+          "hypotheses": [
+            "PPTBose.Fawzi_ChoiNotSOS"
+          ]
+        },
+        {
+          "component": "positive distance for the Ha-Kye witness",
+          "status": "proved under hypothesis",
+          "endpoints": [
+            "PPTBose.lem_biaffine_dist_haKye"
+          ],
+          "hypotheses": [
+            "PPTBose.Fawzi_HaKyeNotSOS"
+          ]
+        },
+        {
+          "component": "a function outside the closed cone has positive distance; f restricted to K in the cone makes f a global sum of squares; normalisation; the two charts of the Choi form agree",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.exists_dist_of_not_mem_biaffineCone",
+            "PPTBose.chartForm_sos_of_mem_biaffineCone",
+            "PPTBose.biaffine_dist_of_not_sos",
+            "PPTBose.pW_choiW_snoc"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:trig-bernstein",
+      "environment": "lemma",
+      "number": "Lemma 15",
+      "components": [
+        {
+          "component": "trigonometric polynomials",
+          "status": "definition",
+          "endpoints": [
+            "PPTBose.trigPoly"
+          ]
+        },
+        {
+          "component": "the lemma",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.lem_trig_bernstein"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "lem:biaffine-approx",
+      "environment": "lemma",
+      "number": "Lemma 16",
+      "components": [
+        {
+          "component": "the lemma",
+          "status": "proved",
+          "endpoints": [
+            "PPTBose.lem_biaffine_approx"
+          ]
+        }
+      ]
+    }
+  ]
+}
